@@ -36,6 +36,9 @@
 
 namespace avro {
 
+// Forward declaration for field name validation
+void validateSimpleName(const std::string &name);
+
 /// Implementation details for Node.  NodeImpl represents all the avro types,
 /// whose properties are enabled and disabled by selecting concept classes.
 
@@ -314,6 +317,11 @@ public:
                const LeafNames &fieldsNames, std::vector<std::vector<std::string>> fieldsAliases,
                std::vector<GenericDatum> dv, const MultiAttributes &customAttributes);
 
+    void doAddName(const std::string &name) override {
+        validateSimpleName(name);
+        NodeImplRecord::doAddName(name);
+    }
+
     void swap(NodeRecord &r) {
         NodeImplRecord::swap(r);
         fieldsAliases_.swap(r.fieldsAliases_);
@@ -345,6 +353,11 @@ public:
                 throw Exception("Cannot add duplicate enum: {}", leafNameAttributes_.get(i));
             }
         }
+    }
+
+    void doAddName(const std::string &name) override {
+        validateSimpleName(name);
+        NodeImplEnum::doAddName(name);
     }
 
     SchemaResolution resolve(const Node &reader) const override;

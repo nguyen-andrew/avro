@@ -218,6 +218,8 @@ unittest (AvrogencppTests)
 unittest (CompilerTests)
 unittest (AvrogencppTestReservedWords)
 unittest (CommonsSchemasTests)
+unittest (FieldValidationTest)
+unittest (SchemaNameValidationTest)
 
 add_dependencies (AvrogencppTestReservedWords cpp_reserved_words_hh)
 add_dependencies (AvrogencppTestReservedWords cpp_reserved_words_hh

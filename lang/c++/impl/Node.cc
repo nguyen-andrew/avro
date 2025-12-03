@@ -105,18 +105,30 @@ static bool invalidChar1(char c) {
     return !isalnum(c) && c != '_' && c != '.' && c != '$';
 }
 
-static bool invalidChar2(char c) {
-    return !isalnum(c) && c != '_';
+void validateSimpleName(const std::string &name) {
+    if (name.empty()) {
+        throw Exception("Invalid name: " + name);
+    }
+    
+    char first = name[0];
+    if (!(std::isalpha(first) || first == '_')) {
+        throw Exception("Illegal initial character in name: " + name);
+    }
+    
+    for (size_t i = 1; i < name.length(); i++) {
+        char c = name[i];
+        if (!(std::isalnum(c) || c == '_')) {
+            throw Exception("Illegal character in name: " + name);
+        }
+    }
 }
 
 void Name::check() const {
     if (!ns_.empty() && (ns_[0] == '.' || ns_[ns_.size() - 1] == '.' || std::find_if(ns_.begin(), ns_.end(), invalidChar1) != ns_.end())) {
         throw Exception("Invalid namespace: " + ns_);
     }
-    if (simpleName_.empty()
-        || std::find_if(simpleName_.begin(), simpleName_.end(), invalidChar2) != simpleName_.end()) {
-        throw Exception("Invalid name: " + simpleName_);
-    }
+
+    validateSimpleName(simpleName_);
 }
 
 bool Name::operator==(const Name &n) const {
